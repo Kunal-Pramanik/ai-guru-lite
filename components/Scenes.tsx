@@ -913,10 +913,9 @@ function ShadowDiagram({ lang, focus, mini = false, uid }: { lang: Lang; focus?:
       <rect width={800} height={450} fill="url(#gSpace)" />
       {!mini && <Stars n={45} seed={21} />}
       <circle cx={E.cx} cy={E.cy} r={270} fill="none" stroke="#9fb4ff" strokeOpacity=".35" strokeWidth={2} strokeDasharray="8 10" />
+      {/* sunlight: one continuous beam from the Sun's whole face to the Moon */}
+      <polygon points="40,75 420,205 420,245 40,375" fill="#ffe27a" opacity=".35" />
       <Sun cx={40} cy={225} r={150} rays={false} />
-      {/* sunlight wedges, like the textbook figure */}
-      <polygon points="70,90 70,150 420,206" fill="#ffe27a" opacity=".35" />
-      <polygon points="70,300 70,360 420,244" fill="#ffe27a" opacity=".35" />
       <Earth cx={E.cx} cy={E.cy} r={E.r} night="right" spin={mini ? 0 : 12} id={`sdE-${uid}`} />
       <defs>
         <clipPath id={`sdC-${uid}`}>
