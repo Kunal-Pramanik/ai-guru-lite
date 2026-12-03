@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CHAPTER, type Lang, type Topic } from "@/lib/content";
 import { ui } from "@/lib/ui";
-import { VideoPlayer } from "./VideoPlayer";
+import { VideoChoice } from "./VideoChoice";
 import { SmartNote } from "./SmartNote";
 import { LangToggle, Logo } from "./Chrome";
 
@@ -53,7 +53,7 @@ export function TopicView({ topic, initialLang, initialView }: { topic: Topic; i
 
       {view === "video" ? (
         <div className="anim-in flex flex-col gap-4">
-          <VideoPlayer key={lang} topic={topic} lang={lang} />
+          <VideoChoice key={lang} topic={topic} lang={lang} />
           <button onClick={() => update(lang, "notes")} className="btn3d bg-leaf py-4 text-xl text-white">
             📝 {t.seeNotes}
           </button>
